@@ -6,7 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 use Modules\Buku\Http\Requests\BukuRequest;
 use Modules\Buku\Models\Buku;
 
@@ -15,7 +16,7 @@ class BukuController extends Controller
     /**
      * Daftar buku dengan pencarian dan pagination (admin dan user).
      */
-    public function index(Request $request): View
+    public function index(Request $request): Response
     {
         $search = $request->string('search')->trim()->toString();
 
@@ -31,15 +32,16 @@ class BukuController extends Controller
             ->paginate(5)
             ->withQueryString();
 
-        return view('buku::index', [
+        return Inertia::render('Buku/Index', [
             'buku' => $buku,
             'search' => $search,
+            'canManage' => $request->user()->isAdmin(),
         ]);
     }
 
-    public function create(): View
+    public function create(): Response
     {
-        return view('buku::create');
+        return Inertia::render('Buku/Create');
     }
 
     public function store(BukuRequest $request): RedirectResponse
@@ -49,9 +51,9 @@ class BukuController extends Controller
         return redirect()->route('buku.index')->with('success', 'Buku berhasil ditambahkan.');
     }
 
-    public function edit(Buku $buku): View
+    public function edit(Buku $buku): Response
     {
-        return view('buku::edit', ['buku' => $buku]);
+        return Inertia::render('Buku/Edit', ['buku' => $buku]);
     }
 
     public function update(BukuRequest $request, Buku $buku): RedirectResponse

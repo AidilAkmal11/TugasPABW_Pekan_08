@@ -1,3 +1,28 @@
+## SiPustaka HMVC React
+
+Implementasi tugas Modul 9 pada proyek SiPustaka yang sudah ada (tanpa membuat proyek terpisah).
+
+- **Buku**: CRUD menggunakan Inertia dan React; akses katalog untuk pengguna login, pengelolaan data hanya untuk admin.
+- **Peminjaman**: antarmuka React dengan CRUD AJAX dan unggah bukti JPG/PNG/PDF (maksimal 2 MB).
+- **UserManagement**: pengelolaan akun dan peran admin tetap dibatasi untuk admin.
+
+### Menjalankan aplikasi
+
+```bash
+composer install
+npm install
+php artisan migrate
+php artisan storage:link
+```
+
+Jalankan `php artisan serve` dan `npm run dev` di terminal terpisah. Untuk aset produksi, gunakan `npm run build`.
+
+Tes fitur HMVC React dapat dijalankan dengan:
+
+```bash
+php artisan test --filter=HmvcReactTest
+```
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

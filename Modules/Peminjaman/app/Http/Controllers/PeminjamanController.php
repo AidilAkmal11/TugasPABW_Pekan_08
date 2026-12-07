@@ -8,6 +8,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response as InertiaResponse;
 use Modules\Peminjaman\Http\Requests\PeminjamanRequest;
 use Modules\Peminjaman\Models\Peminjaman;
 use Modules\Buku\Models\Buku;
@@ -17,25 +19,10 @@ class PeminjamanController extends Controller
     /**
      * Tampilkan halaman. Data dimuat melalui AJAX.
      */
-    public function index(Request $request): View
+    public function index(Request $request): InertiaResponse
     {
-        $search = $request->string('search')->trim()->toString();
-
-        $peminjaman = Peminjaman::query()
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($query) use ($search) {
-                    $query->where('nama_peminjam', 'like', "%{$search}%")
-                        ->orWhere('judul_buku', 'like', "%{$search}%")
-                        ->orWhere('status', 'like', "%{$search}%");
-                });
-            })
-            ->latest('id')
-            ->paginate(10)
-            ->withQueryString();
-
-        return view('peminjaman::index', [
-            'peminjaman' => $peminjaman,
-            'search' => $search,
+        return Inertia::render('Peminjaman/Index', [
+            'buku' => Buku::where('stok', '>', 0)->orderBy('judul')->get(['id', 'judul']),
         ]);
     }
 
